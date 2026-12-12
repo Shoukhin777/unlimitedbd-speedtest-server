@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-speedtest-server",
+  "title": "UnlimitedBD Speedtest Server",
+  "summary": "A standalone authenticated browser speed-test server with bounded parallel upload and download measurements and loopback-first deployment.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python / JavaScript",
+  "runtime": "Python 3.10+; modern browser with Fetch streams and Web Crypto",
+  "dependencies": "Python standard library; no external browser assets",
+  "interface": {
+    "kind": "local-http-browser",
+    "example": "python tool.py --port 8765\n# Open the local URL printed at startup; enter the operator token.",
+    "inputs": "Server port and an operator-defined access token through the SPEEDTEST_ACCESS_TOKEN environment variable. Browser accepts the token, transfer size and parallel stream count.",
+    "outputs": "Browser JSON result with application payload bytes, elapsed milliseconds, download/upload Mbps and median HTTP round-trip latency.",
+    "documentation": "README.md",
+    "limitations": "Private authenticated laboratory service, loopback-only listener; not a hardened public Internet service or certified WAN benchmark. Browser timing includes setup and overhead. No automatic WAN selection, TLS termination, request rate quotas, CORS or Internet-wide server discovery. A qualified operator must add and review a TLS reverse proxy, authentication, quotas and timeouts before any remote exposure."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "speedtest",
+    "bandwidth",
+    "http-server",
+    "browser",
+    "network-performance",
+    "self-hosted",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Speedtest",
+    "#Bandwidth",
+    "#HttpServer",
+    "#Browser",
+    "#NetworkPerformance",
+    "#SelfHosted",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "discovery_text": "A standalone authenticated browser speed-test server with bounded parallel upload and download measurements and loopback-first deployment. Inputs: Server port and an operator-defined access token through the SPEEDTEST_ACCESS_TOKEN environment variable. Browser accepts the token, transfer size and parallel stream count. Outputs: Browser JSON result with application payload bytes, elapsed milliseconds, download/upload Mbps and median HTTP round-trip latency. Limits: Private authenticated laboratory service, loopback-only listener; not a hardened public Internet service or certified WAN benchmark. Browser timing includes setup and overhead. No automatic WAN selection, TLS termination, request rate quotas, CORS or Internet-wide server discovery. A qualified operator must add and review a TLS reverse proxy, authentication, quotas and timeouts before any remote exposure.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

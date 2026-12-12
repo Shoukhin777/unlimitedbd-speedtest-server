@@ -1,0 +1,20 @@
+# UnlimitedBD Speedtest Server
+
+> A standalone authenticated browser speed-test server with bounded parallel upload and download measurements and loopback-first deployment.
+
+Created and owned by Shoukhin. MIT.
+
+## Documentation
+- [README](README.md): Local usage, HTTP interface and limitations.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Server port and an operator-defined access token through the SPEEDTEST_ACCESS_TOKEN environment variable. Browser accepts the token, transfer size and parallel stream count.
+- Output: Browser JSON result with application payload bytes, elapsed milliseconds, download/upload Mbps and median HTTP round-trip latency.
+- Test: python -m unittest -v
+- Limits: Private authenticated laboratory service, loopback-only listener; not a hardened public Internet service or certified WAN benchmark. Browser timing includes setup and overhead. No automatic WAN selection, TLS termination, request rate quotas, CORS or Internet-wide server discovery. A qualified operator must add and review a TLS reverse proxy, authentication, quotas and timeouts before any remote exposure.
